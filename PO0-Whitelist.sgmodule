@@ -1,6 +1,6 @@
 #!name=Auto-Whitelist
 #!desc=Automatically add to whitelist
-#!category=Po0
+#!category=PO0
 #!arguments=tokens:""
 
 [Rule]
