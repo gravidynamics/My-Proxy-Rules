@@ -1,8 +1,8 @@
 /*
- * Po0 Firewall Auto-Whitelist
+ * PO0 Firewall Auto-Whitelist
  * Compatible with: Surge / Stash / Shadowrocket / Loon / Quantumult X
  * (Egern uses a different runtime model; use the dedicated
- * egern/po0-firewall-whitelist.js script.)
+ * egern/PO0-firewall-whitelist.js script.)
  *
  * POST /api/firewall/<token>/add adds the current request's source IP
  * to the whitelist and returns:
@@ -45,7 +45,7 @@
  * Token configuration (highest priority first):
  * 1. argument: tokens=<pgnfw_xxx>[@slot],<pgnfw_yyy>
  *    (module arguments in Surge / Loon / Stash / Shadowrocket)
- * 2. Persistent storage key "Po0fw_tokens"
+ * 2. Persistent storage key "PO0fw_tokens"
  *    (for clients such as Quantumult X that do not support arguments;
  *     the value can be written using BoxJs or a one-time script)
  * 3. INLINE_TOKENS below
@@ -54,9 +54,9 @@
 
 var INLINE_TOKENS = "";
 
-var API_BASE = "https://124.221.69.228/api/firewall/"; // + <token> + "/add"
-var STORE_PREFIX = "Po0_fw_";
-var TOKENS_KEY = "Po0fw_tokens";
+var API_BASE = "https://43.142.1.200/api/firewall/"; // + <token> + "/add"
+var STORE_PREFIX = "PO0_fw_";
+var TOKENS_KEY = "PO0fw_tokens";
 var HIST_WINDOW_MS = 7 * 24 * 3600 * 1000; // 🛰️ Cellular activity tracking window (7 days)
 
 /* ---------- Runtime Compatibility Layer ---------- */
@@ -183,7 +183,7 @@ function delay(ms) {
 var HTTP_RETRY = 3;
 var HTTP_RETRY_DELAY_MS = 1500;
 
-// Transient server-side errors are also worth retrying. The Po0 API occasionally
+// Transient server-side errors are also worth retrying. The PO0 API occasionally
 // returns a bare HTTP 400 response (with a body containing only "Error") or a
 // 5xx response, while the same request may succeed a few seconds later.
 // Well-formed JSON errors (such as {"code":400,...} for an invalid token)
@@ -468,11 +468,11 @@ function describe(index, ctx) {
 
     if (tokens.length === 0) {
       notify(
-        "Po0 Firewall Whitelist",
+        "PO0 Firewall Whitelist",
         "No token configured",
-        "Configure a pgnfw_ token using one of these options: module argument 'tokens', persistent storage key 'Po0fw_tokens', or the INLINE_TOKENS constant in the script."
+        "Configure a pgnfw_ token using one of these options: module argument 'tokens', persistent storage key 'PO0fw_tokens', or the INLINE_TOKENS constant in the script."
       );
-      finish("Po0 Whitelist: No Token Configured", "Please provide a pgnfw_ token. Separate multiple tokens with , or |.", false);
+      finish("PO0 Whitelist: No Token Configured", "Please provide a pgnfw_ token. Separate multiple tokens with , or |.", false);
       return;
     }
 
@@ -504,7 +504,7 @@ function describe(index, ctx) {
 
         var allOk = okCount === results.length;
         var title =
-          "Po0 Whitelist " +
+          "PO0 Whitelist " +
           okCount +
           "/" +
           results.length +
@@ -518,18 +518,18 @@ function describe(index, ctx) {
         // whitelisting; otherwise, a repeated failure with unchanged persisted
         // state would be silently suppressed because changed would be false.
         if (changed || !allOk) {
-          notify("Po0 Firewall Whitelist", title, content);
+          notify("PO0 Firewall Whitelist", title, content);
         }
         finish(title, content, allOk);
       })
       .catch(function (e) {
         var msg = String(e && e.message ? e.message : e);
-        notify("Po0 Firewall Whitelist", "Script error", msg);
-        finish("Po0 Whitelist: Script Error", msg, false);
+        notify("PO0 Firewall Whitelist", "Script error", msg);
+        finish("PO0 Whitelist: Script Error", msg, false);
       });
   } catch (e) {
     var msg = String(e && e.message ? e.message : e);
-    notify("Po0 Firewall Whitelist", "Script error", msg);
-    finish("Po0 Whitelist: Script Error", msg, false);
+    notify("PO0 Firewall Whitelist", "Script error", msg);
+    finish("PO0 Whitelist: Script Error", msg, false);
   }
 })();
